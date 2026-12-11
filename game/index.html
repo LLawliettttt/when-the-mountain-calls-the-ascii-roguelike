@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — The ASCII Roguelike</title>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #0d1117; color: #e6edf3;
+    font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
+  #app { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; padding: 12px; }
+  #stage { flex: 1 1 640px; min-width: 320px; }
+  #game { display: block; width: 100%; height: auto; background: #0d1117; touch-action: none; }
+  #panel { flex: 0 1 300px; min-width: 260px; background: #161b22; border: 1px solid #30363d;
+    border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+  #panel h1 { font-size: 19px; margin: 0 0 4px; color: #ffd700; }
+  #panel h2 { font-size: 13px; margin: 14px 0 4px; color: #79c0ff; text-transform: uppercase; letter-spacing: 1px; }
+  #panel .row { display: flex; justify-content: space-between; gap: 8px; }
+  #panel .row b { color: #ffd700; font-weight: 700; }
+  #panel .val { text-align: right; overflow-wrap: anywhere; }
+  #clue { color: #d2a8ff; }
+  #quest { color: #ffa657; }
+  #log { margin: 6px 0 0; padding-left: 16px; }
+  #log li { margin: 2px 0; color: #c9d1d9; }
+  #log li.latest { color: #ffd700; }
+  #choices { margin: 6px 0 0; padding-left: 0; list-style: none; }
+  #choices li { margin: 3px 0; padding: 3px 6px; border: 1px solid #30363d; border-radius: 4px; }
+  #choices li.off { color: #6e7681; text-decoration: line-through; }
+  #choices li b { color: #ffd700; }
+  #legend { color: #8b949e; font-size: 12px; }
+  #credits { color: #6e7681; font-size: 12px; margin-top: 12px; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <canvas id="game" width="960" height="540" aria-label="When the Mountain Calls: an ASCII roguelike. Move the adventurer with arrow keys, WASD or HJKL, one turn per step."></canvas>
+  </div>
+  <aside id="panel" aria-label="Expedition panel">
+    <h1>When the Mountain Calls</h1>
+    <div class="row"><span>Seed</span><span class="val" id="seed">-</span></div>
+    <div class="row"><span>Region</span><span class="val" id="region">-</span></div>
+    <div class="row"><span>Quest</span><span class="val" id="quest">-</span></div>
+    <div class="row"><span>Clue</span><span class="val" id="clue">-</span></div>
+    <div class="row"><span>Gear</span><span class="val" id="gear">-</span></div>
+    <div class="row"><span>HP</span><span class="val" id="hp">-</span></div>
+    <div class="row"><span>Turn</span><span class="val" id="turn">-</span></div>
+    <div class="row"><span>Rations</span><span class="val" id="rations">-</span></div>
+    <div class="row"><span>Noise</span><span class="val" id="noise">-</span></div>
+    <h2>Choices</h2>
+    <ul id="choices"><li>Move with arrow keys, WASD or HJKL.</li></ul>
+    <h2>Trail log</h2>
+    <ul id="log"></ul>
+    <h2>Legend</h2>
+    <div id="legend">@ you &nbsp; # rock &nbsp; . trail &nbsp; = chasm (needs Rope)<br>
+    : dark cave (needs Lantern) &nbsp; % cursed ground (needs Ward)<br>
+    T pine &nbsp; R Rope &nbsp; L Lantern &nbsp; W Ward &nbsp; o rations &nbsp; + spring<br>
+    b t g s strangers &nbsp; * relic &nbsp; A altar &nbsp; B beast</div>
+    <div id="credits">original ASCII art, no external assets</div>
+  </aside>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
